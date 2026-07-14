@@ -1,0 +1,1796 @@
+/* ==========================================================================
+   Design System Variables & Core Root Tokens
+   ========================================================================== */
+:root {
+    /* Color Palette */
+    --navy-normal: #192B4B;
+    --navy-active: #1A2A4B;
+    --navy-dark: #10192D;
+    
+    --silver-light: #E8EAED;
+    --silver-hover: #DDDFE4;
+    --silver-active: #B8BDC7;
+    
+    --mint-light: #EFF3F3;
+    --mint-dark: #3A5253;
+    
+    --white: #FDFFFE;
+    --gray-border: #BEBFBF;
+    --gray-text: #4B4B4B;
+    --black-text: #111111;
+    
+    /* Font Families */
+    --font-nanum: 'Nanum Gothic', sans-serif;
+    --font-pretendard: 'Pretendard', sans-serif;
+    --font-gmarket: 'GmarketSans', sans-serif;
+    --font-jalnan: 'JalnanGothic', sans-serif;
+
+    /* Transitions & Shadows */
+    --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    --shadow-soft: 0 10px 30px rgba(25, 43, 75, 0.05);
+    --shadow-premium: 0 25px 60px rgba(25, 43, 75, 0.12);
+    
+    /* Layout limits */
+    --container-width: 1440px;
+}
+
+/* ==========================================================================
+   Base Reset & Global Typography Setup
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    background-color: var(--white);
+    color: var(--black-text);
+    font-family: var(--font-GmarketSansTTF);
+    overflow-x: hidden;
+}
+
+body {
+    line-height: 1.65;
+}
+
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+/* Section Title & Common Header */
+.section-header {
+    margin-bottom: 60px;
+    max-width: 1200px;
+}
+
+.section-tag {
+    display: inline-block;
+    font-family: var(--font-gmarket);
+    font-weight: 500;
+    font-size: 28px;
+    color: var(--navy-active);
+    margin-bottom: 16px;
+}
+
+.section-tag.text-mint {
+    color: var(--mint-dark);
+}
+
+.section-title {
+    font-family: var(--font-gmarket);
+    font-size: clamp(32px, 4.5vw, 54px);
+    line-height: 1.25;
+    color: var(--black-text);
+    margin-bottom: 24px;
+    word-break: keep-all;
+}
+
+.section-title .highlight {
+    color: var(--navy-active);
+    background: linear-gradient(180deg, transparent 60%, rgba(25, 43, 75, 0.08) 40%);
+}
+
+.section-desc {
+    font-family: var(--font-gmarket);
+    font-weight: 500;
+    font-size: clamp(16px, 1.8vw, 24px);
+    color: var(--navy-normal);
+    line-height: 1.25;
+    word-break: keep-all;
+}
+
+/* Common Helper Classes */
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-mint { color: var(--mint-dark); }
+.highlight-bg { background-color: var(--mint-light); }
+
+/* Scroll Reveal Classes */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 1s cubic-bezier(0.215, 0.61, 0.355, 1), transform 1s cubic-bezier(0.215, 0.61, 0.355, 1);
+    will-change: transform, opacity;
+}
+
+.scroll-reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   Header / Top Navigation Styling
+   ========================================================================== */
+.detail-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(253, 255, 254, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(25, 43, 75, 0.08);
+    z-index: 1000;
+    transition: var(--transition-smooth);
+}
+
+.back-home-btn {
+    font-family: var(--font-gmarket);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--navy-active);
+    text-decoration: none;
+    transition: var(--transition-smooth);
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid transparent;
+}
+
+.back-home-btn:hover {
+    background-color: rgba(25, 43, 75, 0.05);
+    border-color: rgba(25, 43, 75, 0.1);
+    transform: translateX(-4px);
+}
+
+.project-indicator {
+    font-family: var(--font-gmarket);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: var(--gray-text);
+}
+
+/* Padding to prevent layout jump under sticky header */
+main {
+    padding-top: 80px;
+}
+
+/* ==========================================================================
+   Section 0: Hero Header Layout
+   ========================================================================== */
+.hero-section {
+    position: relative;
+    padding: 0;
+    height: 600px;
+    background: linear-gradient(135deg, #fff 0%, #f5f7fa 100%);
+    overflow: hidden;
+}
+
+/* 좌우 2-column 내부 레이아웃 */
+.hero-inner {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+/* 왼쪽: 텍스트 블록 */
+.hero-text-block {
+    position: relative;
+    z-index: 10;
+    max-width: 500px;
+    flex-shrink: 0;
+}
+
+.hero-title {
+    font-family: var(--font-gmarket);
+    font-size: clamp(36px, 5vw, 72px);
+    color: var(--black-text);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-title .highlight {
+    color: var(--black-text);
+}
+
+.hero-subtitle {
+    font-family: var(--font-gmarket);
+    font-weight: 700;
+    font-size: clamp(14px, 1.6vw, 22px);
+    color: var(--navy-normal);
+    line-height: 1.6;
+}
+
+/* 오른쪽: 디바이스 목업 컨테이너 (절대 배치) */
+.hero-devices {
+    position: absolute;
+    right: -20px;
+    top: 60%;
+    transform: translateY(-60%);
+    width: 62%;
+    height: 540px;
+    z-index: 15; /* 텍스트 블록(z-index: 10)보다 레이어가 앞에 오도록 설정 */
+}
+
+/* 히어로 단일 이미지 스타일 */
+.hero-main-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* 공통: 각 디바이스 wrapper */
+.hero-device {
+    position: absolute;
+    transition: var(--transition-smooth);
+}
+
+.hero-device-frame {
+    width: 100%;
+    height: auto;
+    display: block;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-device-screen {
+    position: absolute;
+    object-fit: cover;
+    z-index: 1;
+}
+
+/* 스마트폰 — 왼쪽, 하단에 세워서 배치 */
+.phone-device {
+    width: 150px;
+    left: 0;
+    bottom: 0;
+    z-index: 20;
+    filter: drop-shadow(0 28px 45px rgba(25, 43, 75, 0.3));
+}
+
+.hero-phone-screen {
+    width: 87%;
+    height: 91%;
+    left: 6.5%;
+    top: 3%;
+    border-radius: 10px;
+}
+
+/* PC 모니터 — 오른쪽, 크게 배치 */
+.monitor-device {
+    width: calc(100% - 100px);
+    right: 0;
+    top: 0;
+    z-index: 10;
+    filter: drop-shadow(0 20px 40px rgba(25, 43, 75, 0.12));
+}
+
+.hero-monitor-screen {
+    width: 90%;
+    height: 70%;
+    left: 6%;
+    top: 5%;
+    border-radius: 6px;
+}
+
+/* hover 인터랙션 */
+.phone-device:hover {
+    transform: translateY(-10px) scale(1.04);
+    z-index: 30;
+}
+
+.monitor-device:hover {
+    transform: translateY(-6px) scale(1.01);
+    z-index: 15;
+}
+
+
+/* ==========================================================================
+   Section 1: Metadata Section
+   ========================================================================== */
+.metadata-section {
+    padding: 50px 0;
+    border-top: 1px solid rgba(25, 43, 75, 0.08);
+    border-bottom: 1px solid rgba(25, 43, 75, 0.08);
+    background-color: #fafbfc;
+}
+
+.metadata-section.dark-navy {
+    background-color: var(--navy-normal);
+    border-top: none;
+    border-bottom: none;
+    padding: 100px 0;
+}
+
+.metadata-section.dark-navy .meta-label {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.metadata-section.dark-navy .meta-val {
+    color: #fff;
+}
+
+.metadata-section.dark-navy .link-card.figma-link {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.metadata-section.dark-navy .link-card.figma-link .link-text {
+    color: #fff;
+}
+
+.metadata-section.dark-navy .link-card.figma-link .link-url {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.metadata-section.dark-navy .link-card.github-link {
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.metadata-section.dark-navy .link-card.github-link .link-text,
+.metadata-section.dark-navy .link-card.github-link .link-url {
+    color: #fff;
+}
+
+.metadata-section.dark-navy .link-card:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.grid-metadata {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.metadata-info-block {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.meta-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    align-items: flex-start;
+}
+
+.meta-label {
+    font-family: var(--font-gmarket);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: var(--navy-active);
+    padding-top: 2px;
+}
+
+.meta-val {
+    font-family: var(--font-gmarket);
+    font-size: 16px;
+    color: var(--black-text);
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+.metadata-links-block {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.link-card {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 24px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+    border: 1px solid rgba(25, 43, 75, 0.08);
+    box-shadow: 0 4px 15px rgba(25, 43, 75, 0.02);
+}
+
+.link-card.figma-link {
+    background-color: var(--white);
+}
+
+.link-card.github-link {
+    background-color: var(--navy-active);
+    color: var(--white);
+    border: none;
+}
+
+.link-card .link-text {
+    font-family: var(--font-gmarket);
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.link-card .link-url {
+    font-family: var(--font-gmarket);
+    font-size: 14px;
+    opacity: 0.7;
+    word-break: break-all;
+}
+
+.link-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(25, 43, 75, 0.1);
+}
+
+.link-card.figma-link:hover {
+    border-color: var(--navy-active);
+}
+
+.link-card.github-link:hover {
+    background-color: var(--navy-dark);
+}
+
+/* ==========================================================================
+   Section 2: Intro & Facility Overview
+   ========================================================================== */
+.intro-section {
+    padding: 105px 0;
+    background: linear-gradient(180deg, #fff 0%, #F3F4F7 100%);
+}
+
+.intro-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.intro-card {
+    background-color: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(25, 43, 75, 0.05);
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.intro-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-premium);
+}
+
+.card-img-wrapper {
+    width: 100%;
+    height: 418px;
+    overflow: hidden;
+    position: relative;
+    background-color: var(--silver-light);
+}
+
+/* Figma radial gradient overlay on intro images */
+.card-img-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(102, 102, 102, 0.6) 0%, rgba(0, 0, 0, 0.6) 100%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-smooth);
+}
+
+.intro-card:hover .card-img {
+    transform: scale(1.06);
+}
+
+.card-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 30px;
+    z-index: 2;
+}
+
+.card-content p {
+    font-family: var(--font-gmarket);
+    font-size: 20px;
+    line-height: 1.42;
+    color: #fff;
+    word-break: keep-all;
+}
+
+.ai-disclaimer {
+    font-family: var(--font-gmarket);
+    font-size: 12px;
+    color: var(--gray-border);
+    margin-top: 15px;
+    opacity: 0.8;
+}
+
+/* ==========================================================================
+   Section 3 & 4: Pain Points Definition
+   ========================================================================== */
+.painpoint-section {
+    padding: 55px 0;
+    background: linear-gradient(180deg, #fff 0%, #F3F4F7 100%);
+}
+
+.heuristic-text {
+    font-family: var(--font-gmarket);
+    font-weight: 500;
+    font-size: clamp(16px, 2vw, 22px);
+    color: var(--navy-active);
+    line-height: 1.6;
+    margin-top: 30px;
+    padding-left: 20px;
+    border-left: 4px solid var(--navy-active);
+    word-break: keep-all;
+}
+
+.painpoints-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin-top: 60px;
+}
+
+.painpoint-card {
+    position: relative;
+    width: 100%;
+    min-height: 540px;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+
+.painpoint-card:hover {
+    transform: scale(1.01);
+}
+
+.painpoint-media {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background-color: var(--silver-light);
+}
+
+.painpoint-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: var(--transition-smooth);
+}
+
+.painpoint-card:hover .painpoint-img {
+    transform: scale(1.03);
+}
+
+.painpoint-info {
+    position: absolute;
+    background: #fff;
+    border: 2px solid #000;
+    border-radius: 8px;
+    padding: 20px;
+    z-index: 2;
+    max-width: 410px;
+}
+
+/* Position info cards in different spots per card */
+.painpoint-card:nth-child(1) .painpoint-info {
+    right: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.painpoint-card:nth-child(2) .painpoint-info {
+    left: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.painpoint-card:nth-child(3) .painpoint-info {
+    left: 60px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.painpoint-card-title {
+    font-family: var(--font-gmarket);
+    font-weight: 500;
+    font-size: clamp(24px, 3vw, 40px);
+    color: var(--navy-active);
+    margin-bottom: 8px;
+}
+
+.painpoint-card-title .number {
+    display: none;
+}
+
+.painpoint-card-desc {
+    font-family: var(--font-gmarket);
+    font-weight: 500;
+    font-size: clamp(16px, 2vw, 36px);
+    color: var(--black-text);
+    line-height: 1.39;
+    word-break: keep-all;
+}
+
+/* ==========================================================================
+   Section 5: Persona Profiles
+   ========================================================================== */
+.persona-section {
+    padding: 105px 0;
+    background: linear-gradient(180deg, #fff 0%, #F3F4F7 100%);
+}
+
+.persona-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.persona-card {
+    background-color: var(--white);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(25, 43, 75, 0.06);
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.persona-card::after {
+    content: 'PERSONA';
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-family: var(--font-gmarket);
+    font-weight: 700;
+    font-size: 12px;
+    color: rgba(25, 43, 75, 0.1);
+    letter-spacing: 1px;
+}
+
+.persona-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-premium);
+    border-color: rgba(25, 43, 75, 0.15);
+}
+
+.persona-profile-header {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+}
+
+.persona-avatar-wrapper {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--silver-light);
+    flex-shrink: 0;
+}
+
+/* Placeholder avatars based on modern CSS gradients */
+.persona-placeholder-avatar {
+    width: 100%;
+    height: 100%;
+}
+
+.persona-placeholder-avatar.male-old {
+    background-image: url('images/Suwon_granpa.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.persona-placeholder-avatar.male-young {
+    background-image: url('images/Suwon_.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.persona-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.persona-name {
+    font-family: var(--font-gmarket);
+    font-size: 24px;
+    color: var(--black-text);
+}
+
+.persona-sub {
+    font-size: 15px;
+    color: var(--gray-text);
+}
+
+.skill-badge {
+    font-size: 14px;
+    color: var(--navy-active);
+    background-color: var(--mint-light);
+    padding: 4px 12px;
+    border-radius: 12px;
+    display: inline-block;
+    align-self: flex-start;
+}
+
+.persona-body {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.persona-block h4 {
+    font-family: var(--font-gmarket);
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--gray-border);
+    margin-bottom: 8px;
+}
+
+.persona-block p {
+    font-family: var(--font-gmarket);
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--gray-text);
+    word-break: keep-all;
+}
+
+.persona-block.pain {
+    border-top: 1px solid rgba(25, 43, 75, 0.08);
+    padding-top: 20px;
+}
+
+.persona-quote {
+    font-family: var(--font-gmarket);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.6;
+    color: var(--navy-active);
+    word-break: keep-all;
+}
+
+/* Project Goal Block (inside Persona section) */
+.project-goal-block {
+    margin-top: 60px;
+    padding: 80px 60px;
+    border-radius: 30px;
+    background: radial-gradient(ellipse at 50% 29%, rgba(40, 65, 114, 1) 0%, var(--navy-normal) 100%);
+    text-align: center;
+}
+
+.goal-text {
+    font-family: var(--font-gmarket);
+    font-weight: 500;
+    font-size: clamp(20px, 2.5vw, 36px);
+    color: var(--silver-light);
+    line-height: 1.4;
+    word-break: keep-all;
+}
+
+/* ==========================================================================
+   Section 6: Core Hypothesis
+   ========================================================================== */
+.hypothesis-section {
+    padding: 105px 0;
+    background: linear-gradient(180deg, #fff 0%, #F3F4F7 100%);
+    color: var(--black-text);
+}
+
+.hypothesis-section .section-title {
+    color: var(--black-text);
+}
+
+.hypothesis-section .section-tag {
+    color: var(--navy-active);
+}
+
+.hypothesis-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 60px;
+}
+
+.flow-card {
+    background-color: #fff;
+    border-radius: 16px;
+    padding: 40px;
+    max-width: 480px;
+    flex: 1;
+    border: 1px solid rgba(25, 43, 75, 0.1);
+    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+    position: relative;
+    transition: var(--transition-smooth);
+}
+
+.flow-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(25, 43, 75, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.badge {
+    font-family: var(--font-gmarket);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.badge-if {
+    background-color: var(--silver-active);
+    color: var(--navy-dark);
+}
+
+.badge-then {
+    background-color: var(--mint-light);
+    color: var(--mint-dark);
+}
+
+.flow-desc {
+    font-family: var(--font-gmarket);
+    font-weight: 500;
+    font-size: 36px;
+    line-height: 1.39;
+    word-break: keep-all;
+    color: var(--navy-normal);
+}
+
+.flow-arrow {
+    font-size: 40px;
+    color: var(--navy-active);
+    animation: bounceRight 1.5s infinite;
+}
+
+@keyframes bounceRight {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(10px); }
+}
+
+/* ==========================================================================
+   Section 7: Core Strategy Table
+   ========================================================================== */
+.strategy-section {
+    padding: 105px 0;
+    background: linear-gradient(180deg, #fff 0%, #F3F4F7 100%);
+}
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 50px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(25, 43, 75, 0.08);
+}
+
+.strategy-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--white);
+    text-align: left;
+    min-width: 800px;
+}
+
+.strategy-table th,
+.strategy-table td {
+    padding: 24px 30px;
+    border-bottom: 1px solid rgba(25, 43, 75, 0.08);
+}
+
+.strategy-table th {
+    background-color: #fafbfc;
+    font-family: var(--font-gmarket);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--navy-active);
+    border-bottom: 2px solid rgba(25, 43, 75, 0.15);
+}
+
+.strategy-table tr:last-child td {
+    border-bottom: none;
+}
+
+.category-col {
+    font-family: var(--font-gmarket);
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--navy-normal);
+    width: 20%;
+}
+
+.as-is-col {
+    font-family: var(--font-gmarket);
+    font-size: 15px;
+    color: var(--gray-text);
+    width: 30%;
+    word-break: keep-all;
+}
+
+.to-be-col {
+    font-family: var(--font-gmarket);
+    font-size: 16px;
+    color: var(--black-text);
+    width: 30%;
+    word-break: keep-all;
+}
+
+.effect-col {
+    font-family: var(--font-gmarket);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy-active);
+    width: 20%;
+    word-break: keep-all;
+}
+
+/* ==========================================================================
+   Section 8: Design System
+   ========================================================================== */
+.design-system-section {
+    padding: 105px 0;
+    background: linear-gradient(180deg, #fff 0%, #F3F4F7 100%);
+}
+
+.design-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.design-card {
+    background-color: var(--white);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(25, 43, 75, 0.05);
+}
+
+.design-card h3 {
+    font-family: var(--font-gmarket);
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--navy-active);
+    margin-bottom: 30px;
+    border-bottom: 2px solid rgba(25, 43, 75, 0.08);
+    padding-bottom: 12px;
+}
+
+.color-swatches {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.swatch-group h4 {
+    font-family: var(--font-gmarket);
+    font-size: 13px;
+    color: var(--gray-text);
+    margin-bottom: 12px;
+}
+
+.swatch-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-radius: 8px;
+    color: var(--white);
+    font-family: var(--font-gmarket);
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.swatch-item .hex {
+    font-size: 15px;
+}
+
+.swatch-item .label {
+    font-size: 12px;
+    opacity: 0.85;
+    font-weight: 500;
+}
+
+.typography-card .font-spec {
+    font-size: 15px;
+    color: var(--gray-text);
+    margin-bottom: 24px;
+}
+
+.font-hierarchy {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.font-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-bottom: 1px dashed rgba(25, 43, 75, 0.08);
+    padding-bottom: 16px;
+}
+
+.font-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.font-role {
+    font-family: var(--font-gmarket);
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--silver-active);
+}
+
+.font-preview {
+    font-family: var(--font-gmarket);
+    color: var(--navy-active);
+    word-break: keep-all;
+}
+
+/* ==========================================================================
+   Section 9: Wire frame & User flow
+   ========================================================================== */
+.wireframe-section {
+    padding: 105px 0;
+    background: linear-gradient(180deg, #fff 0%, #F3F4F7 100%);
+}
+
+.wireframe-gallery {
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.gallery-row {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 30px;
+}
+
+.gallery-row-sub {
+    display: flex;
+    justify-content: center;
+}
+
+.gallery-item {
+    background-color: #f7f8f9;
+    border-radius: 16px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid rgba(25, 43, 75, 0.05);
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition-smooth);
+}
+
+.gallery-item.large {
+    padding: 40px;
+}
+
+.gallery-item.small {
+    max-width: 600px;
+    width: 100%;
+}
+
+.gallery-item:hover {
+    transform: scale(1.015);
+    box-shadow: var(--shadow-premium);
+}
+
+.gallery-img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+    margin-bottom: 20px;
+}
+
+.gallery-label {
+    font-family: var(--font-gmarket);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--navy-active);
+}
+
+/* ==========================================================================
+   Section 11: Monitors Showcase Layout (Figma: Smartphone + PC Monitor)
+   ========================================================================== */
+.showcase-section {
+    padding: 120px 0;
+    background: linear-gradient(180deg, #fff 0%, #F3F4F7 100%);
+    overflow: hidden;
+}
+
+/* Figma 기준: 스마트폰(왼쪽 하단) + PC 모니터(오른쪽) 나란히 배치
+   Figma 전체 프레임: 1074px 너비, 648px 높이
+   스마트폰: x=369, y=7485, 266×538px → 전체 대비 약 24.8%, 50%
+   PC 모니터: x=649, y=7375, 794×648px → 전체 대비 약 74%
+*/
+.devices-mockup-container {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 120px auto 0;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.showcase-mockup-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+    box-shadow: var(--shadow-premium);
+    transition: var(--transition-smooth);
+}
+
+.showcase-mockup-img:hover {
+    transform: translateY(-8px);
+}
+
+.device-group {
+    position: absolute;
+    transition: var(--transition-smooth);
+}
+
+.device-frame {
+    width: 100%;
+    height: auto;
+    display: block;
+    position: relative;
+    z-index: 5;
+}
+
+.device-screen {
+    position: absolute;
+    object-fit: cover;
+    z-index: 2;
+}
+
+/* Smartphone — 왼쪽 하단 (Figma 기준: 전체 너비의 ~25%) */
+.phone-group {
+    width: 230px;
+    left: 0;
+    bottom: 0;
+    z-index: 30;
+    filter: drop-shadow(0 30px 50px rgba(25, 43, 75, 0.3));
+}
+
+.phone-screen {
+    width: 84%;
+    height: 87%;
+    left: 8%;
+    top: 6.5%;
+    border-radius: 28px;
+}
+
+/* PC Monitor — 오른쪽, 크게 배치 (Figma 기준: 전체 너비의 ~74%) */
+.pc-group {
+    width: calc(100% - 160px);
+    right: 0;
+    top: 0;
+    z-index: 10;
+    filter: drop-shadow(0 20px 40px rgba(25, 43, 75, 0.15));
+}
+
+.pc-screen {
+    width: 93.5%;
+    height: 73%;
+    left: 3.2%;
+    top: 2.5%;
+    border-radius: 6px;
+}
+
+/* Mockup interaction hover effects */
+.pc-group:hover {
+    transform: translateY(-8px) scale(1.01);
+    z-index: 25;
+}
+
+.phone-group:hover {
+    transform: translateY(-10px) scale(1.04);
+    z-index: 35;
+}
+
+/* ==========================================================================
+   Section 12: Technical implementation details
+   ========================================================================== */
+.tech-details-section {
+    padding: 105px 0;
+    background: linear-gradient(180deg, #fff 0%, #F3F4F7 100%);
+}
+
+.tech-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.tech-card {
+    background-color: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(25, 43, 75, 0.05);
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+}
+
+.tech-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-premium);
+}
+
+.tech-img-wrapper {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background-color: var(--silver-light);
+}
+
+.tech-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-smooth);
+}
+
+.tech-card:hover .tech-img {
+    transform: scale(1.05);
+}
+
+.tech-card-body {
+    padding: 30px;
+    flex-grow: 1;
+}
+
+.tech-title {
+    font-family: var(--font-gmarket);
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--navy-active);
+    margin-bottom: 16px;
+    word-break: keep-all;
+}
+
+.tech-desc {
+    font-family: var(--font-gmarket);
+    font-size: 15px;
+    color: var(--gray-text);
+    line-height: 1.7;
+    word-break: keep-all;
+}
+
+/* ==========================================================================
+   Section 13: Outcomes & Lighthouse Progress & Reflection
+   ========================================================================== */
+.outcomes-section {
+    padding: 105px 0;
+    background: linear-gradient(180deg, #fff 0%, #F3F4F7 100%);
+}
+
+.outcome-row {
+    margin-bottom: 100px;
+}
+
+.outcome-row:last-child {
+    margin-bottom: 0;
+}
+
+.outcome-title {
+    font-family: var(--font-gmarket);
+    font-size: 32px;
+    color: var(--navy-active);
+    margin-bottom: 30px;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.outcome-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 50px;
+    height: 3px;
+    background-color: var(--navy-active);
+}
+
+/* Row 1: UX 기대효과 */
+.ux-effect-block .large-text {
+    font-family: var(--font-gmarket);
+    font-size: clamp(20px, 2.8vw, 32px);
+    line-height: 1.6;
+    color: var(--navy-normal);
+    word-break: keep-all;
+}
+
+.ux-effect-block .large-text strong {
+    color: var(--mint-dark);
+}
+
+/* Row 2: Lighthouse Gauge */
+.gauge-container-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    margin: 50px 0;
+}
+
+.gauge-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.gauge-label {
+    font-family: var(--font-gmarket);
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--gray-text);
+}
+
+.gauge-circle-bg {
+    position: relative;
+    width: 160px;
+    height: 160px;
+}
+
+.gauge-svg {
+    transform: rotate(-90deg);
+    width: 100%;
+    height: 100%;
+}
+
+.gauge-svg circle {
+    fill: none;
+    stroke-width: 8;
+}
+
+.gauge-svg circle.bg {
+    stroke: var(--silver-light);
+}
+
+.gauge-svg circle.progress {
+    stroke-width: 8;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.before-gauge {
+    stroke: var(--silver-active);
+}
+
+.after-gauge {
+    stroke: var(--mint-dark);
+}
+
+.gauge-value {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-gmarket);
+    font-weight: 700;
+    font-size: 32px;
+    color: var(--navy-active);
+}
+
+.gauge-divider {
+    font-size: 40px;
+    color: var(--silver-active);
+}
+
+.gauge-desc {
+    font-family: var(--font-gmarket);
+    font-size: 18px;
+    color: var(--gray-text);
+    margin-top: 20px;
+}
+
+/* Row 3: Reflection Grid */
+.reflection-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.reflection-card {
+    background-color: var(--white);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: var(--shadow-soft);
+    border-left: 5px solid var(--navy-active);
+    transition: var(--transition-smooth);
+}
+
+.reflection-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-premium);
+}
+
+.reflection-card.full-width {
+    grid-column: 1 / span 2;
+}
+
+.ref-title {
+    font-family: var(--font-gmarket);
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.ref-title.val-good { color: var(--navy-active); border-left-color: var(--navy-active); }
+.ref-title.val-bad { color: #d9534f; }
+.ref-title.val-challenge { color: var(--mint-dark); }
+.ref-title.val-improve { color: #f0ad4e; }
+.ref-title.val-feel { color: #5bc0de; }
+
+.ref-text {
+    font-family: var(--font-gmarket);
+    font-size: 15px;
+    color: var(--gray-text);
+    line-height: 1.7;
+    word-break: keep-all;
+}
+
+/* ==========================================================================
+   Section 14: Outro Section
+   ========================================================================== */
+.outro-section {
+    padding: 120px 0;
+    background: linear-gradient(180deg, var(--white) 0%, var(--mint-light) 100%);
+}
+
+.outro-img-wrapper {
+    max-width: 900px;
+    margin: 50px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-premium);
+    border: 1px solid rgba(25, 43, 75, 0.05);
+}
+
+.outro-img,
+.outro-video {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.outro-action-box {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.outro-text {
+    font-family: var(--font-gmarket);
+    font-weight: 700;
+    font-size: clamp(20px, 3vw, 28px);
+    color: var(--navy-active);
+    margin-bottom: 40px;
+    line-height: 1.5;
+    word-break: keep-all;
+}
+
+.outro-btns {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.btn {
+    display: inline-block;
+    padding: 16px 36px;
+    border-radius: 30px;
+    font-family: var(--font-gmarket);
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--navy-active);
+    color: var(--white);
+    box-shadow: 0 10px 25px rgba(25, 43, 75, 0.2);
+}
+
+.btn-primary:hover {
+    background-color: var(--navy-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(25, 43, 75, 0.3);
+}
+
+.btn-secondary {
+    background-color: var(--white);
+    color: var(--navy-active);
+    border: 1px solid rgba(25, 43, 75, 0.15);
+    box-shadow: var(--shadow-soft);
+}
+
+.btn-secondary:hover {
+    background-color: var(--silver-light);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* ==========================================================================
+   Footer Styling
+   ========================================================================== */
+.detail-footer {
+    background-color: var(--navy-dark);
+    color: rgba(255, 255, 255, 0.5);
+    padding: 40px 0;
+    font-size: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+}
+
+/* ==========================================================================
+   Responsive Rules
+   ========================================================================== */
+@media (max-width: 1400px) {
+    .devices-mockup-container {
+        height: auto;
+    }
+    .pc-group {
+        width: 650px;
+    }
+    .phone-group {
+        width: 150px;
+        left: 45%;
+    }
+    /* Hero 반응형 */
+    .hero-devices {
+        width: 58%;
+        height: 500px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .container {
+        padding: 0 30px;
+    }
+    .grid-metadata {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .painpoint-card {
+        gap: 30px;
+    }
+    .painpoint-info {
+        padding: 30px;
+    }
+    .design-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .gallery-row {
+        grid-template-columns: 1fr;
+    }
+    .devices-mockup-container {
+        height: auto;
+    }
+    .pc-group {
+        width: 520px;
+    }
+    .phone-group {
+        width: 120px;
+        left: 42%;
+    }
+    /* Hero 반응형: 세로 배치 전환 */
+    .hero-section {
+        height: auto;
+        overflow: visible;
+    }
+    .hero-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 40px;
+        padding-top: 60px;
+        padding-bottom: 40px;
+    }
+    .hero-text-block {
+        max-width: 100%;
+    }
+    .hero-devices {
+        position: relative;
+        right: auto;
+        top: auto;
+        transform: none;
+        width: 100%;
+        max-width: 720px;
+        height: auto;
+        align-self: center;
+        margin-top: 20px;
+    }
+    .hero-main-image {
+        height: auto;
+        max-height: 480px;
+        object-fit: contain;
+    }
+}
+
+@media (max-width: 992px) {
+    .intro-cards-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .card-img-wrapper {
+        height: 300px;
+    }
+    .painpoint-card {
+        grid-template-columns: 1fr;
+    }
+    .painpoint-card:nth-child(even) {
+        direction: ltr;
+    }
+    .painpoint-media {
+        min-height: 250px;
+        height: 280px;
+    }
+    .persona-grid {
+        grid-template-columns: 1fr;
+    }
+    .hypothesis-flow {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .flow-arrow {
+        transform: rotate(90deg);
+        animation: bounceDown 1.5s infinite;
+    }
+    .tech-cards-grid {
+        grid-template-columns: 1fr;
+    }
+    .devices-mockup-container {
+        height: auto;
+        margin-top: 40px;
+    }
+    .device-group {
+        position: static;
+        width: 100%;
+        max-width: 500px;
+        filter: none !important;
+    }
+    .pc-group {
+        width: 100%;
+        max-width: 500px;
+    }
+    .phone-group {
+        width: 180px;
+        max-width: 180px;
+        filter: drop-shadow(0 20px 35px rgba(25, 43, 75, 0.2)) !important;
+    }
+    .pc-screen {
+        width: 97.3%;
+        height: 63.7%;
+        left: 1.35%;
+        top: 2.6%;
+        border-radius: 4px;
+    }
+    .phone-screen {
+        width: 88.3%;
+        height: 87.8%;
+        left: 6.2%;
+        top: 6.1%;
+        border-radius: 24px;
+    }
+    /* Hero 반응형: 모바일 스케일 조정 */
+    .hero-inner {
+        gap: 30px;
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+    .hero-devices {
+        max-width: 520px;
+        margin-top: 20px;
+    }
+    .hero-main-image {
+        max-height: 380px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 20px;
+    }
+    .header-container {
+        padding: 0 20px;
+    }
+    .meta-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+    .meta-label {
+        font-size: 13px;
+    }
+    .strategy-table th,
+    .strategy-table td {
+        padding: 16px 20px;
+    }
+    .gauge-container-wrapper {
+        flex-direction: column;
+        gap: 40px;
+    }
+    .gauge-divider {
+        transform: rotate(90deg);
+        font-size: 32px;
+    }
+    .reflection-grid {
+        grid-template-columns: 1fr;
+    }
+    .reflection-card.full-width {
+        grid-column: auto;
+    }
+    .outro-btns {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .btn {
+        text-align: center;
+    }
+}
+
+@keyframes bounceDown {
+    0%, 100% { transform: rotate(90deg) translateY(0); }
+    50% { transform: rotate(90deg) translateY(10px); }
+}

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>감정의 테라피 모멘텀 - AI 모멘텀 대시보드 포트폴리오</title>
+    <!-- Google Fonts: Inter, Outfit, Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=1.0.1">
+</head>
+<body>
+    <!-- Main Container -->
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">감정의 테라피 모멘텀</h1>
+                    <p class="hero-subtitle">바쁜 일상으로 지쳐갈 때 도움이 되는 <br>AI 모멘텀 대시보드 구축</p>
+                    
+                    <div class="project-info-list">
+                        <div class="info-row">
+                            <span class="info-label">PERIOD</span>
+                            <span class="info-value">2026. 05. 18 ~ 2026. 05. 21</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">My Role</span>
+                            <span class="info-value">UI/UX 기획 및 퍼블리싱 100%</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Tech & Tools</span>
+                            <span class="info-value">Figma, Weather API, Gemini API, Vibe Coding</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Focus</span>
+                            <span class="info-value">Open API 연동 & AI 프롬프트 엔지니어링</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">피그마링크</span>
+                            <span class="info-value">
+                                <a href="https://url.kr/gpmjgo" target="_blank">https://url.kr/gpmjgo</a>
+                            </span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">GitHub 링크</span>
+                            <span class="info-value">
+                                <a href="https://url.kr/32bbfl" target="_blank">https://url.kr/32bbfl</a>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <img src="images/hero-phones.png" alt="Momentum Mobile Mockup" class="hero-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- Background & Goal Section -->
+        <section id="background" class="background-section scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">Background & Goal</span>
+                    <h2 class="section-title">일상생활에서 해야할 일에 동기부여가 되는 <br>명언을 받을 수 없을까?</h2>
+                </div>
+                
+                <div class="background-content">
+                    <p class="desc-text">
+                        고민이 되거나 모르는 문제들이 생길 때 시를 사용하여 물어보곤 했습니다. <br>
+                        모멘텀이라는 일상 플래너에서 해야할 일을 적을 때 힘이 되어줄 수 있는 <br>
+                        명언을 AI가 해주면 좋겠다는 생각이 들었습니다.
+                    </p>
+                    
+                    <div class="bg-main-image">
+                        <img src="images/bg-cafe.png" alt="Cafe Image" class="cafe-img">
+                        <span class="img-disclaimer">*시를 이용해 만든 이미지</span>
+                    </div>
+
+                    <div class="bg-goal-grid">
+                        <div class="grid-row">
+                            <span class="grid-label">배경</span>
+                            <span class="grid-value">반복되는 할 일 목록과 지친 일상 속에서 동기 부여와 긍정적인 힘을 얻기 어려웠습니다.</span>
+                        </div>
+                        <div class="grid-row">
+                            <span class="grid-label">목표</span>
+                            <span class="grid-value">사용자가 입력한 해야 할 일을 입력하면, AI가 분석해 그에 맞는 명언을 실시간으로 매칭해 사용자들에게 동기부여를 줍니다.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core UX Hypothesis Section -->
+        <section id="hypothesis" class="hypothesis-section scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">Core UX Hypothesis</span>
+                    <h2 class="section-title">정서에 맞춰 나타나는 힘이되는 한줄의 명언</h2>
+                    <p class="section-desc">사람들이 행동하는 하루는 매번 다를 것 입니다. <br>모든 사용자들에게 각자 다른 메시지를 주는 것을 착안하여 <br>가설을 세워 봤습니다.</p>
+                </div>
+
+                <div class="hypothesis-flow">
+                    <!-- Before Block -->
+                    <div class="flow-block">
+                        <div class="image-gallery">
+                            <img src="images/before-1.png" alt="Before State 1">
+                            <img src="images/before-2.png" alt="Before State 2">
+                            <img src="images/before-3.png" alt="Before State 3">
+                        </div>
+                        <div class="flow-caption">
+                            사용자가 상황(해야할 일, 기분, 날씨 등)을 입력하고, 이를 기반으로 Gemini API 가 맞춤 명언을 생성한다면?
+                        </div>
+                        <span class="img-disclaimer">*시를 이용해 만든 이미지</span>
+                    </div>
+
+                    <!-- Flow Arrow -->
+                    <div class="flow-arrow">
+                        <svg width="24" height="36" viewBox="0 0 24 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 0V34M12 34L2 24M12 34L22 24" stroke="#0166FD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+
+                    <!-- After Block -->
+                    <div class="flow-block">
+                        <div class="image-gallery">
+                            <img src="images/after-1.png" alt="After State 1">
+                            <img src="images/after-2.png" alt="After State 2">
+                            <img src="images/after-3.png" alt="After State 3">
+                        </div>
+                        <div class="flow-caption">
+                            상황에 맞는 명언을 받게 되어 정서적인 교감을 얻게 되어 사용자에게 동기부여가 높아져 사용빈도가 높아지게 될 것 입니다.
+                        </div>
+                        <span class="img-disclaimer">*시를 이용해 만든 이미지</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- UX Strategy Section -->
+        <section id="strategy" class="strategy-section scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">UX Strategy and Interaction Design</span>
+                    <h2 class="section-title">Open API와 AI 프롬프트 엔지니어링의 결합</h2>
+                    <p class="section-desc">맥락 기반 맞춤 메시지를 실현하기 위해, 환경 데이터는 자동으로 수집하되, <br>감정과 의도는 사용자가 직접 입력하는 구조를 설계하였습니다.</p>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="strategy-table">
+                        <thead>
+                            <tr>
+                                <th>설계원칙</th>
+                                <th>문제상황</th>
+                                <th>선택한 기법</th>
+                                <th>이유</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>환경은 자동 수집을 하되, 감정이나 할 일은 직접 작성함.</td>
+                                <td>날씨는 자동 수집 가능하나 사용자의 기분이나 할 일들은 직접 적어야 함.</td>
+                                <td class="highlight-cell">Weather API + 기분 할 일 입력 UI 추가</td>
+                                <td>두 데이터를 결합해야 진짜 맥락 구성 가능</td>
+                            </tr>
+                            <tr>
+                                <td>메시지는 AI가 자동으로 생성함.</td>
+                                <td>고정 명언이 반복 되거나 비슷할 시, 몰입 및 감흥이 사라짐.</td>
+                                <td class="highlight-cell">Gemini API + 프롬프트 엔지니어링</td>
+                                <td>수집한 맥락을 프롬프트로 전달해 매번 다른 메시지 생성</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Design System & Component Section -->
+        <section id="design-system" class="design-system-section scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">Design System & Component</span>
+                </div>
+
+                <div class="design-system-display">
+                    <div class="ds-image-wrapper">
+                        <img src="images/ds-login.png" alt="Login Screen" class="ds-img">
+                    </div>
+                    <div class="ds-image-wrapper">
+                        <img src="images/ds-dashboard.png" alt="Dashboard Screen" class="ds-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Performance Review Section -->
+        <section id="performance" class="performance-section scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">Performance Review</span>
+                </div>
+
+                <div class="performance-list">
+                    <div class="perf-row">
+                        <span class="perf-label">기술적 성과</span>
+                        <span class="perf-value">Weather API 를 활용해 사용자의 실시간 위치 환경 데이터를 동적으로 수집했습니다. 이를 글래스모피즘 인터페이스를 구현하여 몰입감을 높였습니다.</span>
+                    </div>
+                    <div class="perf-row">
+                        <span class="perf-label">UX 가설 기대 효과</span>
+                        <span class="perf-value">상황에 맞는 다양한 메시지가 생성되어, 해야할 일과 기분에 맞는 메시지의 형성으로 체감도가 상승함. 사용자 정의에 맞게 글래스모피즘 배경과 사용자 유저의 프로필을 바꿀 수 있어 사용 만족도 증가 예상.</span>
+                    </div>
+                    <div class="perf-row">
+                        <span class="perf-label">Project Review</span>
+                        <span class="perf-value">표면적이고 따분한 명언을 제공하는 것 보단, 일상생활을 하면서 명언을 받아 사용자들에게 동기부여가 되는 일상을 만들어 줄 수 있다는 걸 깨닫게 되었습니다.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Completed Design Section -->
+        <section id="completed" class="completed-section scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">Completed Design</span>
+                </div>
+                <div class="mockup-display">
+                    <img src="images/completed-mockup.png" alt="Desktop and Mobile Mockup" class="mockup-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- Outro Section -->
+        <section id="outro" class="outro-section scroll-reveal">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">Outro</span>
+                </div>
+                <div class="outro-display">
+                    <video src="images/dashboard.webm" class="outro-img" controls></video>
+                    <img src="images/link-section.png" alt="Links" class="outro-links-img">
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="app.js?v=1.0.1"></script>
+</body>
+</html>

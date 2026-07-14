@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>수원도시공사 웹 접근성 개선 | UI/UX Portfolio</title>
+    <!-- 눈누 폰트 서비스 CDN 로드 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- 나눔고딕 & 프리텐다드 서체 -->
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Pretendard:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Gmarket Sans & Jalnan Gothic (눈누 CDN) -->
+    <style>
+        @font-face {
+            font-family: 'GmarketSans';
+            src: url('fonts/GmarketSansTTFLight.ttf') format('truetype');
+            font-weight: 300;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'GmarketSans';
+            src: url('fonts/GmarketSansTTFMedium.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'GmarketSans';
+            src: url('fonts/GmarketSansTTFMedium.ttf') format('truetype');
+            font-weight: 500;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'GmarketSans';
+            src: url('fonts/GmarketSansTTFBold.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'JalnanGothic';
+            src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_four@1.2/JalnanGothic.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+        }
+    </style>
+    <!-- Project Style Sheet -->
+    <link rel="stylesheet" href="project-suwon.css">
+</head>
+<body>
+    <main>
+        <!-- Section 0: Hero Header -->
+        <section class="hero-section" id="section-hero">
+            <div class="container hero-inner">
+                <!-- 왼쪽: 텍스트 -->
+                <div class="hero-text-block">
+                    <h1 class="hero-title">수원도시공사 UX/UI<br><span class="highlight">웹 접근성 개선</span></h1>
+                    <p class="hero-subtitle">디지털 취약 계층을 위해 직관적이고 사용하기<br>쉬운 웹 접근성을 개선.</p>
+                </div>
+                <!-- 오른쪽: 히어로 이미지 -->
+                <div class="hero-devices">
+                    <img src="images/Heroimages1.png" alt="수원도시공사 웹 접근성 개선 UI" class="hero-main-image">
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Section 1: Links & Metadata section -->
+        <section class="metadata-section dark-navy" id="section-metadata">
+            <div class="container grid-metadata">
+                <div class="metadata-info-block">
+                    <div class="meta-row">
+                        <span class="meta-label">PERIOD</span>
+                        <span class="meta-val">2026. 03 ~ 05</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">MY ROLE</span>
+                        <span class="meta-val">UI/UX 기획 및 퍼블리싱 100%</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">TECH & TOOLS</span>
+                        <span class="meta-val">Adobe Photoshop, Illustrator, Figma, Generative AI (Gemini), Vibe Coding</span>
+                    </div>
+                    <div class="meta-row">
+                        <span class="meta-label">FOCUS</span>
+                        <span class="meta-val">웹접근성 & AI 기반 UX 개선</span>
+                    </div>
+                </div>
+                <div class="metadata-links-block">
+                    <a href="https://url.kr/cy1gxc" target="_blank" rel="noopener noreferrer" class="link-card figma-link" id="link-figma">
+                        <span class="link-text">Figma 디자인 가이드</span>
+                        <span class="link-url">https://url.kr/cy1gxc</span>
+                    </a>
+                    <a href="https://github.com/doyoon-man/PublicsiteSuwon" target="_blank" rel="noopener noreferrer" class="link-card github-link" id="link-github">
+                        <span class="link-text">GitHub 저장소</span>
+                        <span class="link-url">github.com/PublicsiteSuwon</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Intro & Purpose -->
+        <section class="intro-section scroll-reveal" id="section-intro">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Intro.</span>
+                    <h2 class="section-title">수원도시공사에 접속 해보신 적이 있나요?</h2>
+                    <p class="section-desc">수원도시공사 웹사이트는 수원시의 도시 개발 사업 정보와 시민들이 일상에서 이용하는 다양한 공공시설의 예약 및 민원 서비스를 통합해서 제공하는 곳입니다.</p>
+                </div>
+                
+                <div class="intro-cards-grid">
+                    <div class="intro-card">
+                        <div class="card-img-wrapper">
+                            <img src="images/intro1.png" alt="수원도시공사 주차관리 및 자동차 번호판 서비스" class="card-img">
+                        </div>
+                        <div class="card-content">
+                            <p>공영주차장 및 거주자우선주차 신청·조회 및 수원역 환승센터 관리, 자동차 번호판 제작소 등을 운영합니다.</p>
+                        </div>
+                    </div>
+                    <div class="intro-card">
+                        <div class="card-img-wrapper">
+                            <img src="images/intro2.png" alt="수원시 도시개발 및 혁신 밸리 구축 사업" class="card-img">
+                        </div>
+                        <div class="card-content">
+                            <p>탑동 이노베이션밸리(첨단융복합단지), 망포역세권 복합개발, 구도심 도시재생 및 주택건설사업 등을 개발합니다.</p>
+                        </div>
+                    </div>
+                    <div class="intro-card">
+                        <div class="card-img-wrapper">
+                            <img src="images/intro3.png" alt="수원시 연화장 등 공공 복지 인프라 운영" class="card-img">
+                        </div>
+                        <div class="card-content">
+                            <p>수원시연화장(장례시설) 및 장기요양지원센터, 교통약자를 위한 한아름콜센터(특별교통수단)와 같은 복지 인프라를 운영합니다.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="ai-disclaimer text-right">*AI를 이용해 만든 이미지</div>
+            </div>
+        </section>
+
+        <!-- Section 3 & 4: Pain Points Definition -->
+        <section class="painpoint-section scroll-reveal" id="section-painpoints">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Problem Define.</span>
+                    <h2 class="section-title">복잡한 메뉴 구성과 로그인 버튼,<br>클릭하기 힘든 공공 사이트의 현주소</h2>
+                    <p class="section-desc">연화장이라는 어원을 찾아 수원도시공사에 접속하는 일이 있었습니다. 웹페이지 안에서 어떤 메뉴가 선택됐는지 시각적으로 구분되지 않아 불편했고, 로그인 버튼은 첫 방문자가 바로 찾기 어려운 위치에 있었습니다. 단순한 불편함을 넘어, 정밀한 조작이 어려운 디지털 취약계층에게는 서비스 자체를 포기하게 만들 수 있는 구조였습니다. 공공사이트는 누구에게나 열려 있어야 한다는 당연한 전제가 지켜지지 않고 있었고, 이 프로젝트를 시작하게 되었습니다.</p>
+                    <p class="heuristic-text">직접 느낀 불편함을 KWCAG(웹접근성) 지침과 휴리스틱 원칙으로 학습시킨 AI 모델로 검증한 결과 다음 3가지 페인 포인트를 도출했습니다.</p>
+                </div>
+
+                <div class="painpoints-grid">
+                    <!-- Pain Point 1 -->
+                    <div class="painpoint-card">
+                        <div class="painpoint-media">
+                            <img src="images/problem1.png" alt="기존의 작은 로그인 버튼 영역 캡쳐" class="painpoint-img">
+                        </div>
+                        <div class="painpoint-info">
+                            <h3 class="painpoint-card-title"><span class="number">01</span> 오클릭 유발</h3>
+                            <p class="painpoint-card-desc">기존의 작은 로그인 버튼 크기가 작아 디지털 취약 계층의 정확한 클릭과 터치가 어려움.</p>
+                        </div>
+                    </div>
+                    <!-- Pain Point 2 -->
+                    <div class="painpoint-card">
+                        <div class="painpoint-media">
+                            <img src="images/problem2.png" alt="아이디 및 비밀번호 입력창에 레이블이 없는 화면 캡쳐" class="painpoint-img">
+                        </div>
+                        <div class="painpoint-info">
+                            <h3 class="painpoint-card-title"><span class="number">02</span> 인지적 과부하</h3>
+                            <p class="painpoint-card-desc">로그인 입력창에 아이디, 비밀번호의 레이블이 없어 디지털 취약 계층들의 혼란을 초래.</p>
+                        </div>
+                    </div>
+                    <!-- Pain Point 3 -->
+                    <div class="painpoint-card">
+                        <div class="painpoint-media">
+                            <img src="images/problem3.png" alt="마우스 호버 시 혼란스럽게 펼쳐지는 메뉴 캡쳐" class="painpoint-img">
+                        </div>
+                        <div class="painpoint-info">
+                            <h3 class="painpoint-card-title"><span class="number">03</span> 시각적 흐름 방해</h3>
+                            <p class="painpoint-card-desc">마우스가 메뉴 위를 지나칠 때마다 드롭다운 메뉴가 펼쳐져 사용자 혼란 및 집중력 저하 유발.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Persona -->
+        <section class="persona-section scroll-reveal" id="section-persona">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Persona.</span>
+                    <h2 class="section-title">취약 계층 구체화를 위한 핵심 타겟을 설정해봤어요.</h2>
+                    <p class="section-desc">발견한 접근성 문제가 실제로 누구에게 가장 크게 영향을 미치는지 구체화하기 위해서 가상의 페르소나를 설정했습니다.</p>
+                </div>
+
+                <div class="persona-grid">
+                    <!-- Persona 1 -->
+                    <div class="persona-card">
+                        <div class="persona-profile-header">
+                            <div class="persona-avatar-wrapper">
+                                <div class="persona-placeholder-avatar male-old"></div>
+                            </div>
+                            <div class="persona-meta">
+                                <h3 class="persona-name">박철수</h3>
+                                <p class="persona-sub">72세, 은퇴교사</p>
+                                <div class="skill-badge">IT 숙련도 : <strong>중</strong></div>
+                            </div>
+                        </div>
+                        <div class="persona-body">
+                            <div class="persona-block">
+                                <h4>SITUATION</h4>
+                                <p>은퇴한 교사로, 여가시간에 광교 캠핑장의 이용문의를 위해 수원도시공사에 들어왔습니다. 박철수 씨는 가벼운 수전증(손떨림)을 가지고 있습니다.</p>
+                            </div>
+                            <div class="persona-block pain">
+                                <h4>PAIN POINT</h4>
+                                <blockquote class="persona-quote">"좁은 로그인 입력칸을 누르려고 하니 손이 떨려서 매우 불편했습니다."</blockquote>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Persona 2 -->
+                    <div class="persona-card">
+                        <div class="persona-profile-header">
+                            <div class="persona-avatar-wrapper">
+                                <div class="persona-placeholder-avatar male-young"></div>
+                            </div>
+                            <div class="persona-meta">
+                                <h3 class="persona-name">김지훈</h3>
+                                <p class="persona-sub">34세, 학습장애인</p>
+                                <div class="skill-badge">IT 숙련도 : <strong>하</strong></div>
+                            </div>
+                        </div>
+                        <div class="persona-body">
+                            <div class="persona-block">
+                                <h4>SITUATION</h4>
+                                <p>정신연령 7세인 학습장애인으로, 장안구민 회관에 평생교육을 듣기 위해 수원도시공사에 들어왔습니다. 김지훈씨는 일반인에 비해 컴퓨터 사용이 쉽지 않습니다.</p>
+                            </div>
+                            <div class="persona-block pain">
+                                <h4>PAIN POINT</h4>
+                                <blockquote class="persona-quote">"메뉴가 복잡해져서, 제가 어느 메뉴를 선택한건지 잘 모르겠어요."</blockquote>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ai-disclaimer text-center">*AI를 이용해 만든 이미지 캐릭터 배경</div>
+
+                <div class="project-goal-block">
+                    <p class="goal-text">디지털 취약 계층이 쉽게 접근해 로그인 할 수 있는 수원도시공사 사이트를 개선합니다.<br>특히, 디지털 취약 계층이 소외되지 않도록 웹 접근성 기준을 충족하는 UI를 구축합니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Core Hypothesis -->
+        <section class="hypothesis-section scroll-reveal" id="section-hypothesis">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Core Hypothesis.</span>
+                    <h2 class="section-title">페인포인트와 페르소나를 바탕으로,<br>핵심 가설을 세워봤어요.</h2>
+                </div>
+
+                <div class="hypothesis-flow">
+                    <div class="flow-card if-card">
+                        <div class="badge badge-if">IF</div>
+                        <p class="flow-desc">로그인 입력창을 48px로 크게 키우고, 드롭다운 메뉴를 클릭해서 펼쳐지도록 바꾼다면?</p>
+                    </div>
+                    <div class="flow-arrow">&rarr;</div>
+                    <div class="flow-card then-card">
+                        <div class="badge badge-then">THEN</div>
+                        <p class="flow-desc">사용자들도 로그인과 메뉴탐색을 실수 없이 완료하여, 원하는 정보에 스스로 도달 가능.</p>
+                    </div>
+                </div>
+                <div class="ai-disclaimer text-center">*AI를 이용해 만든 가설 구조</div>
+            </div>
+        </section>
+
+        <!-- Section 7: Core Strategy Table -->
+        <section class="strategy-section scroll-reveal" id="section-strategy">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Core Strategy.</span>
+                    <h2 class="section-title">핵심 기능 명세 및 UI/UX 전략을 세웠어요.</h2>
+                    <p class="section-desc">가설을 실현하기 위해 도출된 개선방향을 기능 단위로 정의하고 As-is와 To-be를 비교했습니다.</p>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="strategy-table">
+                        <thead>
+                            <tr>
+                                <th>구분</th>
+                                <th>기존 (As-Is)</th>
+                                <th>개선 (To-Be)</th>
+                                <th>기대 효과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="category-col">로그인 버튼 크기</td>
+                                <td class="as-is-col">30px의 작은 크기</td>
+                                <td class="to-be-col"><strong class="text-mint">48px</strong>로 대형화된 크기</td>
+                                <td class="effect-col">터치, 클릭 접근성 상승</td>
+                            </tr>
+                            <tr>
+                                <td class="category-col">메뉴 형태</td>
+                                <td class="as-is-col">호버링을 하면 자동으로 펼쳐지는 드롭다운 메뉴창</td>
+                                <td class="to-be-col"><strong class="text-mint">클릭</strong>을 해야 펼쳐지는 정돈된 드롭다운 메뉴창</td>
+                                <td class="effect-col">메뉴를 정리하게 되어 원하는 메뉴를 혼란 없이 선택 가능</td>
+                            </tr>
+                            <tr>
+                                <td class="category-col">로그인 텍스트 레이블</td>
+                                <td class="as-is-col">클릭하게 되면 사라지는 플레이스홀더 텍스트</td>
+                                <td class="to-be-col"><strong class="text-mint">아이디, 비밀번호가 구별</strong>이 명확히 되는 텍스트 레이블</td>
+                                <td class="effect-col">입력 시 구분이 가능하여 입력 실수 방지</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 8: Design System -->
+        <section class="design-system-section scroll-reveal" id="section-designsystem">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Design System.</span>
+                    <h2 class="section-title">지속 가능한 네이비 블루를 사용했어요.</h2>
+                    <p class="section-desc">브랜드 컬러와 지정 서체를 활용하여 디자인 시스템을 만들었습니다. 도시의 신뢰를 사용자들에게 전달하고, 지속 가능함을 담은 메시지를 구성합니다.</p>
+                </div>
+
+                <div class="design-grid">
+                    <!-- Color Palette Grid -->
+                    <div class="design-card color-palette-card">
+                        <h3>Color System</h3>
+                        <div class="color-swatches">
+                            <div class="swatch-group">
+                                <h4>Primary Navy</h4>
+                                <div class="swatch-item color-navy-normal" style="background-color: #1A2A4B;">
+                                    <span class="hex">#1A2A4B</span>
+                                    <span class="label">Normal: Active</span>
+                                </div>
+                                <div class="swatch-item color-navy-dark" style="background-color: #10192D;">
+                                    <span class="hex">#10192D</span>
+                                    <span class="label">Dark: Hover</span>
+                                </div>
+                                <div class="swatch-item color-navy-light" style="background-color: #192B4B;">
+                                    <span class="hex">#192B4B</span>
+                                    <span class="label">Normal Base</span>
+                                </div>
+                            </div>
+                            
+                            <div class="swatch-group">
+                                <h4>Light & Silver</h4>
+                                <div class="swatch-item color-silver-light" style="background-color: #E8EAED; color: #1A2A4B;">
+                                    <span class="hex">#E8EAED</span>
+                                    <span class="label">Light bg</span>
+                                </div>
+                                <div class="swatch-item color-silver-hover" style="background-color: #DDDFE4; color: #1A2A4B;">
+                                    <span class="hex">#DDDFE4</span>
+                                    <span class="label">Light: Hover</span>
+                                </div>
+                                <div class="swatch-item color-silver-active" style="background-color: #B8BDC7; color: #1A2A4B;">
+                                    <span class="hex">#B8BDC7</span>
+                                    <span class="label">Light: Active</span>
+                                </div>
+                            </div>
+
+                            <div class="swatch-group">
+                                <h4>System neutrals</h4>
+                                <div class="swatch-item color-white" style="background-color: #FDFFFE; color: #1A2A4B; border: 1px solid #ddd;">
+                                    <span class="hex">#FDFFFE</span>
+                                    <span class="label">White Background</span>
+                                </div>
+                                <div class="swatch-item color-gray-dark" style="background-color: #BEBFBF;">
+                                    <span class="hex">#BEBFBF</span>
+                                    <span class="label">Dark Gray Border</span>
+                                </div>
+                                <div class="swatch-item color-gray-darker" style="background-color: #4B4B4B;">
+                                    <span class="hex">#4B4B4B</span>
+                                    <span class="label">Dark Text Neutral</span>
+                                </div>
+                            </div>
+
+                            <div class="swatch-group">
+                                <h4>Accent Mint</h4>
+                                <div class="swatch-item color-mint-light" style="background-color: #EFF3F3; color: #3A5253;">
+                                    <span class="hex">#EFF3F3</span>
+                                    <span class="label">Mint Light Background</span>
+                                </div>
+                                <div class="swatch-item color-mint-dark" style="background-color: #3A5253;">
+                                    <span class="hex">#3A5253</span>
+                                    <span class="label">Mint Active Tone</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Typography Card -->
+                    <div class="design-card typography-card">
+                        <h3>Typography System</h3>
+                        <p class="font-spec">지정 서체: <strong>나눔고딕 (NanumGothic)</strong></p>
+                        <div class="font-hierarchy">
+                            <div class="font-row">
+                                <span class="font-role">Hero</span>
+                                <span class="font-preview" style="font-size: 48px; font-weight: 800;">수원도시공사 48px</span>
+                            </div>
+                            <div class="font-row">
+                                <span class="font-role">H1</span>
+                                <span class="font-preview" style="font-size: 40px; font-weight: 700;">접근성 개선 40px</span>
+                            </div>
+                            <div class="font-row">
+                                <span class="font-role">H2</span>
+                                <span class="font-preview" style="font-size: 36px; font-weight: 700;">본문 대타이틀 36px</span>
+                            </div>
+                            <div class="font-row">
+                                <span class="font-role">Text 1</span>
+                                <span class="font-preview" style="font-size: 32px; font-weight: 700;">서브 타이틀 32px</span>
+                            </div>
+                            <div class="font-row">
+                                <span class="font-role">Text 2</span>
+                                <span class="font-preview" style="font-size: 24px; font-weight: 700;">단락 시작 요약 24px</span>
+                            </div>
+                            <div class="font-row">
+                                <span class="font-role">Small 1</span>
+                                <span class="font-preview" style="font-size: 18px; font-weight: 400;">기본 설명 본문 18px</span>
+                            </div>
+                            <div class="font-row">
+                                <span class="font-role">Small 2</span>
+                                <span class="font-preview" style="font-size: 12px; font-weight: 400;">기타 및 세부 안내 주석 12px</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 9: Wire frame & User flow -->
+        <section class="wireframe-section scroll-reveal" id="section-wireframe">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Wire frame & User flow.</span>
+                    <h2 class="section-title">페인포인트를 바탕으로 와이어 프레임을 설계해봤어요.</h2>
+                    <p class="section-desc">클릭해서 열리는 드롭다운 메뉴창, 클릭하기 쉬운 대형 로그인 버튼으로 수정해서 와이어 프레임을 새롭게 다시 설계 했습니다.</p>
+                </div>
+
+                <div class="wireframe-gallery">
+                    <div class="gallery-row">
+                        <div class="gallery-item">
+                            <img src="images/screenshot131.png" alt="개선된 모바일 내비게이션 드로워 와이어프레임" class="gallery-img">
+                            <span class="gallery-label">개선 모바일 드로워 UI</span>
+                        </div>
+                        <div class="gallery-item large">
+                            <img src="images/screenshot130.png" alt="개선된 데스크탑 메인 화면 와이어프레임" class="gallery-img">
+                            <span class="gallery-label">개선 데스크탑 메인 내비게이션</span>
+                        </div>
+                    </div>
+                    <div class="gallery-row-sub">
+                        <div class="gallery-item small">
+                            <img src="images/screenshot132.png" alt="개선된 로그인 인터랙션 와이어프레임" class="gallery-img">
+                            <span class="gallery-label">대형화된 로그인 모달 흐름</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 11: Monitors Showcase -->
+        <section class="showcase-section scroll-reveal" id="section-showcase">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">Markup & Vibe coding.</span>
+                    <h2 class="section-title">정보 소외 계층을 배려한 웹 접근성 표준 준수 및<br>반응형 마크업 설계</h2>
+                </div>
+
+                <!-- Figma 디자인: 스마트폰 + PC 모니터 2-device showcase 대신 단일 mockup 이미지 적용 -->
+                <div class="devices-mockup-container">
+                    <img src="images/mock-up.png" alt="수원도시공사 리뉴얼 디자인 목업" class="showcase-mockup-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 12: Technical implementation -->
+        <section class="tech-details-section scroll-reveal" id="section-techdetails">
+            <div class="container">
+                <div class="tech-cards-grid">
+                    <div class="tech-card">
+                        <div class="tech-img-wrapper">
+                            <img src="images/suwon_video2.png" alt="웹 표준 코딩 데모 화면" class="tech-img">
+                        </div>
+                        <div class="tech-card-body">
+                            <h3 class="tech-title">웹 표준 지침 준수</h3>
+                            <p class="tech-desc">공공기관 사이트의 특성에 맞춰 스크린 리더 사용자를 위한 시맨틱 마크업을 철저히 설계하고, 키보드 탭 이동 동선을 완벽하게 계산했습니다.</p>
+                        </div>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-img-wrapper">
+                            <img src="images/suwon_video_july1.png" alt="Lighthouse 접근성 검사 도구 데모" class="tech-img">
+                        </div>
+                        <div class="tech-card-body">
+                            <h3 class="tech-title">웹 접근성 자가 진단 및 오류 해결</h3>
+                            <p class="tech-desc">Lighthouse 진단 도구를 활용해 실제 서비스 내 웹 접근성 위반사항(WCAG 2 AA 기준인 4.5:1 이상 텍스트 명도 대비 개선)을 찾아 해결했습니다.</p>
+                        </div>
+                    </div>
+                    <div class="tech-card">
+                        <div class="tech-img-wrapper">
+                            <img src="images/suwon_july2.png" alt="3단 반응형 마크업 코딩 데모" class="tech-img">
+                        </div>
+                        <div class="tech-card-body">
+                            <h3 class="tech-title">반응형 마크업 설계</h3>
+                            <p class="tech-desc">모바일 뿐 만이 아니라 태블릿(744px), 데스크탑(1280px) 3단계 브레이크포인트를 유연하게 지원하는 반응형 레이아웃을 구현했습니다. 모바일과 태블릿 환경의 풀스크린 Drawer 메뉴, 데스크탑용 드롭다운 내비게이션을 분리 설계하여 기기별 최적의 UX를 제공합니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 13: Outcomes & Lighthouse Progress & Reflection -->
+        <section class="outcomes-section scroll-reveal" id="section-outcomes">
+            <div class="container">
+                <!-- Row 1: UX 기대효과 -->
+                <div class="outcome-row ux-effect-block">
+                    <div class="row-header">
+                        <h2 class="outcome-title">UX 기대 효과</h2>
+                    </div>
+                    <div class="row-content">
+                        <p class="large-text">단 한 번의 시도로 로그인 성공 후 원하는 민원 신청 서비스로 진입. 디지털 취약 계층 사용자 대상 테스트 시 <strong>"조작이 쉽고 안정적이다"</strong>라는 긍정 응답 예상.</p>
+                    </div>
+                </div>
+
+                <!-- Row 2: Lighthouse Gauge Animation -->
+                <div class="outcome-row lighthouse-block">
+                    <div class="row-header">
+                        <h2 class="outcome-title">정량적 기술 성과</h2>
+                    </div>
+                    <div class="row-content">
+                        <div class="gauge-container-wrapper">
+                            <div class="gauge-box">
+                                <span class="gauge-label">Before</span>
+                                <div class="gauge-circle-bg">
+                                    <svg class="gauge-svg" viewBox="0 0 120 120">
+                                        <circle class="bg" cx="60" cy="60" r="50"></circle>
+                                        <circle class="progress before-gauge" cx="60" cy="60" r="50" style="stroke-dashoffset: 314;"></circle>
+                                    </svg>
+                                    <div class="gauge-value before-val">0%</div>
+                                </div>
+                            </div>
+                            <div class="gauge-divider">&rarr;</div>
+                            <div class="gauge-box">
+                                <span class="gauge-label">After</span>
+                                <div class="gauge-circle-bg">
+                                    <svg class="gauge-svg" viewBox="0 0 120 120">
+                                        <circle class="bg" cx="60" cy="60" r="50"></circle>
+                                        <circle class="progress after-gauge" cx="60" cy="60" r="50" style="stroke-dashoffset: 314;"></circle>
+                                    </svg>
+                                    <div class="gauge-value after-val">0%</div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="gauge-desc text-center">LightHouse 평가 결과, <strong>웹 접근성 지표 100%</strong> 달성 완료</p>
+                    </div>
+                </div>
+
+                <!-- Row 3: 솔직한 회고 -->
+                <div class="outcome-row reflection-block">
+                    <div class="row-header">
+                        <h2 class="outcome-title">솔직한 회고</h2>
+                    </div>
+                    <div class="row-content reflection-grid">
+                        <div class="reflection-card">
+                            <h3 class="ref-title val-good">잘된 것</h3>
+                            <p class="ref-text">메뉴를 클릭해야 보이는 방식으로 수정되어 드롭다운 메뉴가 보이는데 혼란스럽지가 않고, LightHouse의 접근성이 100%에 도달했습니다.</p>
+                        </div>
+                        <div class="reflection-card">
+                            <h3 class="ref-title val-bad">잘안된 것</h3>
+                            <p class="ref-text">기존에 있는 수원 도시공사 웹사이트에 있는 드롭다운 메뉴에, 정보공개, 열린공간, 공사소개 부분은 개선한 공공사이트에 연결을 하지 못했다는 점이 아쉬웠습니다.</p>
+                        </div>
+                        <div class="reflection-card">
+                            <h3 class="ref-title val-challenge">도전한 것</h3>
+                            <p class="ref-text">무심코 지나쳤던 공공사이트를 웹접근성 관점에서 직접 분석해 보고, 디지털 취약 계층을 위한 개선안을 도출한 것이 이번 프로젝트의 가장 큰 도전이었습니다.</p>
+                        </div>
+                        <div class="reflection-card">
+                            <h3 class="ref-title val-improve">개선할 것</h3>
+                            <p class="ref-text">로그인을 할 때, 로그인의 성공과 실패의 여부가 명확히 사용자에게 인지될 수 있도록 피드백 흐름을 고도화하고 싶습니다.</p>
+                        </div>
+                        <div class="reflection-card full-width">
+                            <h3 class="ref-title val-feel">느낀 것</h3>
+                            <p class="ref-text">수원도시공사와 같은 공공기관의 웹사이트를 보고나서, 겉보기에는 화려해 보여도 불편한 점이 많다고 생각했습니다. 이를 직접 개선해나가면서 신체적, 환경적 제약이 있는 사용자도 서비스에서 소외되지 않도록 배려하는 기술적 섬세함이 웹퍼블리셔의 진정한 본질임을 깊이 깨닫게 되었습니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 14: Outro & Project footer -->
+        <section class="outro-section text-center scroll-reveal" id="section-outro">
+            <div class="container">
+                <span class="section-tag">Outro.</span>
+                <div class="outro-img-wrapper">
+                    <video controls class="outro-video" aria-label="누구나 동등한 기회를 제공받는 개선된 수원도시공사 웹사이트 화면">
+                        <source src="images/publicsite.open.webm" type="video/webm">
+                        해당 브라우저는 비디오 태그를 지원하지 않습니다. 누구나 동등한 기회를 제공받는 개선된 수원도시공사 웹사이트 화면을 담은 데모 비디오입니다.
+                    </video>
+                </div>
+                <div class="outro-action-box">
+                    <p class="outro-text">디지털 포용을 향한 작은 한 걸음,<br>사용자 중심의 웹을 구현합니다.</p>
+                    <div class="outro-btns">
+                        <a href="index.html" class="btn btn-primary">목록으로 돌아가기</a>
+                        <a href="https://github.com/doyoon-man/PublicsiteSuwon" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub 방문하기</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="detail-footer">
+        <div class="container">
+            <p>&copy; 2026 DOYOON. All rights reserved. Created with Antigravity AI.</p>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript -->
+    <script src="project-suwon.js"></script>
+</body>
+</html>

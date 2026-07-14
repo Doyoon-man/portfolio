@@ -1,0 +1,647 @@
+/* Web Fonts Setup */
+@font-face {
+    font-family: 'GmarketSans';
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.2/GmarketSansMedium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'GmarketSans';
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.2/GmarketSansBold.woff') format('woff');
+    font-weight: 700;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'D2coding';
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_three@1.0/D2coding.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Color Variables & Root Tokens */
+:root {
+    --bg-peach: #FFF2EF;
+    --text-darkblue: #1B2B4B;
+    --accent-mint: #7DB7A9;
+    --accent-mint-hover: #5fa192;
+    --font-alumni: 'Alumni Sans', sans-serif;
+    --font-gmarket: 'GmarketSans', 'Apple SD Gothic Neo', sans-serif;
+    --font-d2: 'D2coding', monospace;
+    --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Basic Reset & Base Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--bg-peach);
+    color: var(--text-darkblue);
+    font-family: var(--font-gmarket);
+    font-weight: 500;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition-smooth);
+}
+
+/* Scroll Animation Base Classes */
+.scroll-anim {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1), transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.scroll-anim.animated {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Header Styling */
+.header {
+    width: 100%;
+    max-width: 1440px;
+    height: 220px;
+    margin: 0 auto;
+    padding: 0 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 100;
+}
+
+.header .logo {
+    font-family: var(--font-alumni);
+    font-weight: 600;
+    font-size: clamp(60px, 10vw, 150px);
+    line-height: 1;
+    letter-spacing: -2px;
+    user-select: none;
+}
+
+.header .nav {
+    display: flex;
+    gap: 40px;
+}
+
+.header .nav-link {
+    font-family: var(--font-d2);
+    font-weight: 700;
+    font-size: clamp(18px, 2.5vw, 32px);
+    position: relative;
+    padding-bottom: 4px;
+}
+
+.header .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--accent-mint);
+    transition: var(--transition-smooth);
+}
+
+.header .nav-link:hover {
+    color: var(--accent-mint);
+}
+
+.header .nav-link:hover::after {
+    width: 100%;
+}
+
+/* Main Container Limit */
+main {
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 200px;
+    padding-bottom: 100px;
+}
+
+/* Hero Section Styling (Giant Typography with Infinite Scroll) */
+.hero-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    user-select: none;
+    overflow-x: hidden; /* 가로 스크롤 방지 */
+}
+
+.hero-row {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    overflow: hidden; /* 넘치는 텍스트 숨김 */
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    align-items: center;
+    will-change: transform;
+}
+
+.marquee-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.hero-text {
+    font-family: var(--font-alumni);
+    font-weight: 700;
+    font-size: clamp(120px, 26vw, 400px);
+    line-height: 0.85;
+    letter-spacing: -4px;
+    white-space: nowrap;
+}
+
+.hero-line {
+    height: clamp(15px, 2.5vw, 42px);
+    background-color: var(--text-darkblue);
+    width: clamp(100px, 20vw, 500px); /* 롤링 중에도 라인 너비가 유지되도록 설정 */
+}
+
+/* Row-specific padding and gap for seamless loops */
+.discover-row .marquee-group {
+    gap: 40px; /* DISCOVER와 line 사이의 간격 */
+    padding-right: 40px; /* 그룹 간의 간격을 주기 위해 패딩 추가 */
+}
+
+.doyoon-row .marquee-group {
+    padding-right: 8vw; /* DOYOON과 DOYOON 사이의 간격 */
+}
+
+.improvement-row .marquee-group {
+    gap: 40px; /* line과 IMPROVEMENT 사이의 간격 */
+    padding-right: 40px; /* 그룹 간의 간격을 주기 위해 패딩 추가 */
+}
+
+/* Keyframes for Seamless Infinite Scroll */
+@keyframes marquee-left {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-25%, 0, 0); /* 4개 그룹이므로 -25% 이동 시 제자리 복귀 */
+    }
+}
+
+@keyframes marquee-right {
+    0% {
+        transform: translate3d(-25%, 0, 0); /* 오른쪽으로 움직이기 위해 -25%에서 시작 */
+    }
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+/* Assign Animations to Each Row */
+.discover-row .marquee-track {
+    animation: marquee-left 25s linear infinite;
+}
+
+.doyoon-row .marquee-track {
+    animation: marquee-right 20s linear infinite;
+}
+
+.improvement-row .marquee-track {
+    animation: marquee-left 30s linear infinite;
+}
+
+/* About Me Section Styling */
+.about-section {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 80px;
+}
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1.1fr 1.2fr;
+    gap: 80px;
+    align-items: flex-start;
+}
+
+.profile-image-wrapper {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(27, 43, 75, 0.15);
+}
+
+.profile-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    filter: grayscale(15%) contrast(105%);
+    transition: var(--transition-smooth);
+}
+
+.profile-image-wrapper:hover .profile-image {
+    transform: scale(1.03);
+    filter: grayscale(0%) contrast(100%);
+}
+
+.bio-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.address-box, .keywords-box {
+    border-top: 2px solid var(--text-darkblue);
+    border-bottom: 2px solid var(--text-darkblue);
+    padding: 30px 0;
+}
+
+.address-box p {
+    font-size: clamp(18px, 2vw, 28px);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.address-box a:hover {
+    color: var(--accent-mint);
+    text-decoration: underline;
+}
+
+.bio-box {
+    padding: 40px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.bio-box p {
+    font-size: clamp(16px, 1.8vw, 28px);
+    font-weight: 500;
+    line-height: 1.5;
+    word-break: keep-all;
+}
+
+.keywords-box p {
+    font-size: clamp(20px, 2.2vw, 36px);
+    font-weight: 500;
+    color: var(--text-darkblue);
+}
+
+/* Portfolio Section Styling */
+.portfolio-section {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 60px;
+}
+
+.section-title {
+    font-family: var(--font-alumni);
+    font-weight: 600;
+    font-size: clamp(80px, 10vw, 150px);
+    line-height: 1;
+    letter-spacing: -2px;
+    text-align: center;
+}
+
+/* Portfolio List - Vertical Card Layout */
+.portfolio-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.project-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(27, 43, 75, 0.2), transparent);
+    margin: 60px 0;
+}
+
+/* Individual Project Card */
+.project-card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 0;
+    cursor: default;
+}
+
+.project-meta {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.project-number {
+    font-family: var(--font-alumni);
+    font-size: clamp(48px, 6vw, 80px);
+    font-weight: 700;
+    color: var(--text-darkblue);
+    opacity: 5;
+    line-height: 1;
+    letter-spacing: -2px;
+    flex-shrink: 0;
+    transition: opacity 0.4s ease;
+}
+
+.project-card:hover .project-number {
+    opacity: 50;
+}
+
+.tag {
+    font-family: var(--font-d2);
+    font-size: clamp(11px, 1.1vw, 13px);
+    font-weight: 400;
+    color: var(--accent-mint);
+    border: 1px solid var(--accent-mint);
+    border-radius: 100px;
+    padding: 4px 14px;
+    letter-spacing: 0.5px;
+    transition: var(--transition-smooth);
+}
+
+.tag:hover {
+    background-color: var(--accent-mint);
+    color: #fff;
+}
+
+/* Project Content: text left, image right */
+.project-content {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.project-text {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.project-title {
+    font-family: var(--font-gmarket);
+    font-size: clamp(28px, 3.5vw, 52px);
+    font-weight: 700;
+    color: var(--text-darkblue);
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+}
+
+.project-desc {
+    font-family: var(--font-gmarket);
+    font-size: clamp(18px, 2vw, 22px);
+    font-weight: 500;
+    color: var(--text-darkblue);
+    opacity: 0.65;
+    line-height: 1.5;
+    word-break: keep-all;
+}
+
+/* Browser-like image frame */
+.project-image-wrap {
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: var(--text-darkblue);
+    box-shadow: 0 20px 60px rgba(27, 43, 75, 0.18), 0 4px 16px rgba(27, 43, 75, 0.1);
+    transform: translateY(0);
+    transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.project-card:hover .project-image-wrap {
+    transform: translateY(-6px);
+    box-shadow: 0 32px 80px rgba(195, 210, 240, 0.24), 0 8px 24px rgba(190, 203, 228, 0.14);
+}
+
+/* Browser top bar with traffic light dots */
+.browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    background-color: var(--text-darkblue);
+}
+
+.browser-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.browser-dot:nth-child(1) { background-color: #ff5f56; }
+.browser-dot:nth-child(2) { background-color: #ffbd2e; }
+.browser-dot:nth-child(3) { background-color: #27c93f; }
+
+.project-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    aspect-ratio: 16 / 9;
+    transition: transform 1.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.project-image-wrap:hover .project-image {
+    transform: scale(1.08);
+}
+
+/* Contact Section Styling */
+.contact-section {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 60px;
+}
+
+.contact-info-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.contact-row {
+    font-family: var(--font-d2);
+    font-size: clamp(20px, 3vw, 32px);
+    font-weight: 700;
+    color: #4C3A4C; /* Specific color from Figma */
+}
+
+.contact-row .label {
+    margin-right: 15px;
+    opacity: 0.8;
+}
+
+.contact-row .value a {
+    position: relative;
+    padding-bottom: 2px;
+}
+
+.contact-row .value a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #4C3A4C;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.contact-row .value a:hover {
+    color: var(--accent-mint);
+}
+
+.contact-row .value a:hover::after {
+    background-color: var(--accent-mint);
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Footer Styling */
+.footer {
+    width: 100%;
+    max-width: 1440px;
+    margin: 100px auto 0 auto;
+    padding: 40px 80px;
+    border-top: 1px solid rgba(27, 43, 75, 0.1);
+    text-align: center;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+/* Responsive Design Rules */
+@media (max-width: 1024px) {
+    .header {
+        padding: 0 40px;
+        height: 160px;
+    }
+    
+    main {
+        gap: 120px;
+    }
+    
+    .about-section, .portfolio-section, .contact-section {
+        padding: 0 40px;
+    }
+    
+    .about-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .profile-image-wrapper {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .project-content {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .project-divider {
+        margin: 48px 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding: 0 20px;
+        height: 120px;
+    }
+    
+    .header .nav {
+        gap: 20px;
+    }
+    
+    main {
+        gap: 80px;
+    }
+    
+    .about-section, .portfolio-section, .contact-section {
+        padding: 0 20px;
+    }
+    
+    .bio-box {
+        padding: 20px 0;
+    }
+    
+    .contact-card {
+        align-items: center;
+    }
+    
+    .contact-row {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        text-align: center;
+    }
+    
+    .contact-row .label {
+        margin-right: 0;
+    }
+
+    .project-content {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .project-divider {
+        margin: 36px 0;
+    }
+
+    .project-title {
+        font-size: clamp(24px, 6vw, 36px);
+    }
+}
+
+/* Bio-box Text Hover Bounce Effect */
+.wave-char {
+    display: inline-block;
+    transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), color 0.2s ease, text-shadow 0.25s ease;
+}
+
+.wave-char:hover {
+    transform: translateY(-20px) scale(1.2); /* 공중으로 더 높이 솟구치고 크기도 약간 커짐 */
+    color: var(--accent-mint); /* 민트색으로 피드백 */
+    text-shadow: 0 10px 10px rgba(27, 43, 75, 0.2); /* 공중에 떠 있는 듯한 그림자 효과 추가 */
+}

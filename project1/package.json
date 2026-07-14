@@ -1,0 +1,10 @@
+{
+  "name": "project-suwon",
+  "version": "1.0.0",
+  "description": "Suwon Public site web accessibility improvement portfolio",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js"
+  },
+  "dependencies": {}
+}

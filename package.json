@@ -1,0 +1,11 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "description": "UI/UX Portfolio Website",
+  "scripts": {
+    "dev": "http-server -p 3002"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
