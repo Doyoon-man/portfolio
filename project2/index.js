@@ -10,6 +10,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 4. 3D Tilt Effect for Cards
     init3DTilt();
+
+    // 5. Hover-to-play Video Interaction
+    initVideoHover();
 });
 
 /**
@@ -184,5 +187,40 @@ function init3DTilt() {
             card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0)';
             card.style.transition = 'transform 0.5s ease';
         });
+    });
+}
+
+/**
+ * Plays video on mouse hover and pauses/resets when mouse leaves
+ */
+function initVideoHover() {
+    // 1. .hypothesis-box (Fexample1)
+    const hypothesisBox = document.querySelector('.hypothesis-box');
+    if (hypothesisBox) {
+        const video = hypothesisBox.querySelector('video');
+        if (video) {
+            hypothesisBox.addEventListener('mouseenter', () => {
+                video.play().catch(err => console.log('Video play interrupted:', err));
+            });
+            hypothesisBox.addEventListener('mouseleave', () => {
+                video.pause();
+                video.currentTime = 0;
+            });
+        }
+    }
+
+    // 2. .strategy-card (Fexample2, Fexample3)
+    const strategyCards = document.querySelectorAll('.strategy-card');
+    strategyCards.forEach(card => {
+        const video = card.querySelector('video');
+        if (video) {
+            card.addEventListener('mouseenter', () => {
+                video.play().catch(err => console.log('Video play interrupted:', err));
+            });
+            card.addEventListener('mouseleave', () => {
+                video.pause();
+                video.currentTime = 0;
+            });
+        }
     });
 }
